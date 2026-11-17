@@ -1,0 +1,4 @@
+Sanitized cloud handoff archive.
+Included: deployable source, configuration, schema/migrations, and rebuild instructions.
+Excluded: secrets, environment files, node_modules, build output, Git history, logs, historical progress notes, and admin credential notes.
+Set CPLUS_ADMIN_BOOTSTRAP_PASSWORD and all other credentials through the cloud Secret Manager before deployment.

@@ -1,0 +1,4 @@
+
+> cplus-tv@1.0.0 check C:\Users\BI\OneDrive\Desktop\cplus-tv-lamma-upgrade\cplus-tv
+> tsc --noEmit
+
