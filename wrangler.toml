@@ -1,0 +1,44 @@
+# CPlus TV على Cloudflare Workers (الخطة المجانية)
+# بعد إنشاء قاعدة البيانات ومساحة الملفات، ضع معرّفيهما مكان REPLACE_WITH_... (انظر docs/DEPLOY_AR.md).
+name = "cplustv"
+main = "server/worker.ts"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ملفات الواجهة المبنية: تُخدَّم مجاناً ولا تُحسب ضمن حد طلبات الخادم.
+[assets]
+directory = "./dist/public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/media/*", "/sitemap.xml", "/robots.txt"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cplustv"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# الذكاء الاصطناعي (تلخيص المحادثات، تفريغ الرسائل الصوتية، الترجمة) — حصة يومية مجانية.
+[ai]
+binding = "AI"
+
+# مهمة واحدة كل 5 دقائق: نشر الأخبار والقصص المجدولة، تذكير البث، النشر في تيليغرام.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+NODE_ENV = "production"
+PASSWORD_ITERATIONS = "60000"
+
+[observability]
+enabled = true
+
+# الأسرار (تُضبط مرة واحدة بالأمر: npx wrangler secret put <الاسم>):
+#   JWT_SECRET               — نص عشوائي طويل (32 حرفاً على الأقل)، مطلوب
+#   ADMIN_BOOTSTRAP_PASSWORD — كلمة مرور أول دخول للوحة الإدارة (اسم المستخدم: cplus)، مطلوب
+#   PUBLIC_SITE_URL          — رابط الموقع النهائي (لخريطة الموقع وروابط تيليغرام)
+#   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, TELEGRAM_CHANNEL_ID — اختيارية
