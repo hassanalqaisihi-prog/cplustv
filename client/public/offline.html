@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#222590" />
+    <title>أنت غير متصل — CPlus TV</title>
+    <style>
+      :root { color-scheme: dark; font-family: Cairo, system-ui, sans-serif; background: #0b102d; color: #f8f9ff; }
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; background: radial-gradient(circle at 20% 10%, #2932a0 0, transparent 38%), #0b102d; }
+      main { width: min(520px, 100%); padding: 36px 28px; text-align: center; border: 1px solid rgba(255,255,255,.16); border-radius: 28px; background: rgba(18,25,70,.78); box-shadow: 0 24px 80px rgba(0,0,0,.32); }
+      img { width: 76px; height: 76px; object-fit: contain; border-radius: 20px; margin-bottom: 18px; }
+      h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 5vw, 2.25rem); }
+      p { margin: 0 auto 24px; color: #cbd2ff; line-height: 1.9; }
+      button { border: 0; border-radius: 999px; padding: 12px 22px; color: #11163f; background: #ffd015; font: inherit; font-weight: 800; cursor: pointer; }
+      button:active { transform: scale(.97); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon-192.png" alt="شعار CPlus TV" />
+      <h1>أنت غير متصل بالإنترنت</h1>
+      <p>يمكنك العودة إلى الصفحات التي فتحتها سابقًا بعد عودة الاتصال. حاول تحديث الصفحة الآن أو أعد المحاولة لاحقًا.</p>
+      <button type="button" onclick="location.reload()">إعادة المحاولة</button>
+    </main>
+  </body>
+</html>
